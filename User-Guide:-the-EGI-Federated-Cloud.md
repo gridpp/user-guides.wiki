@@ -37,7 +37,39 @@ $ yum install voms-clients # Red Hat Linux 6 / Scientific Linux 6
 ```
 If the installation is successful, you should now be able run `voms-proxy-info` and `voms-proxy-init` from the command line.
 
-####Configuring the VOMS information for `fedcloud.egi.eu`
+####Configuring the VOMS information for the FedCloud VO
+To be able to generate proxies for the FedCloud VO, you'll need to configure:
+
+* The `vomsdir` information;
+* The `vomses` file
+
+for your environment. Usually this is done by your system/cluster administrator (in `/etc/grid-security/vomsdir/[VO name]` and `/etc/vomses` respectively, but if you're flying solo you'll need to do this yourself. There are full instructions and configuration files on the [EGI Federated Cloud wiki](https://wiki.egi.eu/wiki/Fedcloud-tf:CLI_Environment#Configure_VO_membership_information). If you don't have access to `/etc/*` you can put the files/directories in a custom location and specify them when you submit your proxy initialisation.
+
+```bash
+$ export MY_FEDCLOUD_VOMSDIR=[your fedcloud.egi.eu directory]
+$ export MY_FEDCLOUD_VOMSES=[the full path to your custom vomses file]
+```
+
+####Generating a FedCloud VOMS proxy
+All being well, you should be able to generate a VOMS proxy that'll give you access to the EGI Federated Cloud:
+
+```bash
+$ voms-proxy-init --vomsdir $MY_FEDCLOUD_VOMSDIR --vomses $MY_FEDCLOUD_VOMSES --voms fedcloud.egi.eu
+Enter GRID pass phrase for this identity:
+
+Created proxy in [proxy location].
+
+Your proxy is valid until [date and time etc.]
+```
+
+You can check the information about your proxy at any time with the `voms-proxy-info` command:
+
+```bash
+$ voms-proxy-info
+[bla bla bla]
+```
+
+If you have problems with not being recognised by the VO (or indeed, anything related to the FedCloud) you should submit a [GGUS ticket](https://ggus.eu/?mode=ticket_submit), selecting _Federated Cloud_ from the **Type of problem** drop down menu.
 
 ##Useful links
 
