@@ -71,6 +71,21 @@ $ voms-proxy-info
 
 If you have problems with not being recognised by the VO (or indeed, anything related to the FedCloud) you should submit a [GGUS ticket](https://ggus.eu/?mode=ticket_submit), selecting _Federated Cloud_ from the **Type of problem** drop down menu.
 
+####Setup the rOCCI command line interface
+The rOCCI command line tools are written in **Ruby**, so you'll need to get that set up on your system. **RVM** manages the Ruby versions you've installed.
+
+```bash
+$ curl -L get.rvm.io | bash -s stable
+$ rvm requirements
+$ rvm install 1.9.3
+$ rvm use 1.9.3 --default
+$ gem install bundler
+$ gem install occi-cli
+$ occi --help
+Usage: occi [OPTIONS]
+[etc.]
+```
+
 ##Useful links
 
 * [The EGI Federated Cloud FAQ](https://wiki.egi.eu/wiki/Fedcloud-tf:Users:FAQ).
