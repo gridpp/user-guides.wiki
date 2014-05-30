@@ -107,26 +107,32 @@ To create a VM you will need to specify:
 You can find out what's available at a given site with the following commands:
 
 ```bash
-occi --endpoint $FEDCLOUD_ENDPOINT   \
-     --action list                   \
-     --resource os_tpl               \
-     --auth x509                     \
-     --user-cred $FEDCLOUD_USER_CRED \ 
-     --voms
+$ occi --endpoint $FEDCLOUD_ENDPOINT --action list --resource os_tpl --auth x509 --user-cred $FEDCLOUD_USER_CRED --voms
 [List of images available]
-occi --endpoint $FEDCLOUD_ENDPOINT   \
-     --action list                   \
-     --resource os_resource          \
-     --auth x509                     \
-     --user-cred $FEDCLOUD_USER_CRED \
-     --voms
+$ occi --endpoint $FEDCLOUD_ENDPOINT --action list --resource resource_tpl --auth x509 --user-cred $FEDCLOUD_USER_CRED --voms
 [List of resource templates available]
 ```
 
 We will create a small SL6 image. Again, it is useful to set environment variables:
 
 ```bash
-export MY_FEDCLOUD_OS=
+$ export MY_FEDCLOUD_OSTPL="os_tpl#uuid_sl6_4_213"
+$ export MY_FEDCLOUD_RESTPL="resource_tpl#small"
+```
+
+And you're ready to **create your first VM on the EGI Federated Cloud**:
+
+```bash
+$ occi --endpoint $FEDCLOUD_ENDPOINT --action create --resource compute --mixin $MY_FEDCLOUD_OSTPL --mixin $MY_FEDCLOUD_RESTPL --attribute occi.core.title="fed-cloud-vm001" --auth x509 --user-cred $FEDCLOUD_USER_CRED --voms
+[Your VM's ID]
+$ export MY_FIRST_VM="compute/[number from the end of the VM ID received after the previous command]"
+```
+
+Congratulations! You've got your very own VM up and running on the EGI Federated Cloud. You can list all of the VMs you have running on a given site with the following command:
+
+```bash
+$ occi --endpoint $FEDCLOUD_ENDPOINT --action list --resource compute --auth x509 --user-cred $FEDCLOUD_USER_CRED --voms
+[A list of IDs of the VMs running at the site specified by --endpoint]
 ```
 
 ##Useful links
