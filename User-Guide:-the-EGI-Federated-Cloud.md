@@ -137,4 +137,9 @@ $ occi --endpoint $FEDCLOUD_ENDPOINT --action list --resource compute --auth x50
 
 ##Useful links
 
-* [The EGI Federated Cloud FAQ](https://wiki.egi.eu/wiki/Fedcloud-tf:Users:FAQ).
+* [The EGI Federated Cloud FAQ](https://wiki.egi.eu/wiki/Fedcloud-tf:Users:FAQ);
+* [Managing Virtual Servers](https://indico.egi.eu/indico/contributionDisplay.py?contribId=24&confId=1994) -- tutorial presented at the [EGI Community Forum 2014](http://cf2014.egi.eu).
+
+##Acknowledgments
+
+* Huge thanks to Boris Parak (CESNET) for running the rOCCI tutorial during #EGICF14 and for general technical support with the `occi` tool.
