@@ -62,6 +62,12 @@ Created proxy in [proxy location].
 Your proxy is valid until [date and time etc.]
 ```
 
+It's worth storing the proxy location in an environment variable for later use:
+
+```bash
+$ export FEDCLOUD_USER_CRED=[proxy location]
+```
+
 You can check the information about your proxy at any time with the `voms-proxy-info` command:
 
 ```bash
@@ -84,6 +90,43 @@ $ gem install occi-cli
 $ occi --help
 Usage: occi [OPTIONS]
 [etc.]
+```
+
+###Create a VM
+Now that you can create proxies and use the `occi` command line tool, you're ready to managing Virtual Machines (VMs) on the EGI Federated Cloud. Firstly, you need to find a host site. You can find a full list [here](https://wiki.egi.eu/wiki/Fedcloud-tf:Testbed). For now, we will use **CESGA**:
+
+```bash
+export FEDCLOUD_ENDPOINT=https://cloud.cesga.es:3202/
+```
+
+To create a VM you will need to specify:
+
+* an **operating system template** - the image on which your VM will be based, and;
+* a **resource template** - the properties of the VM (size, memory, etc.).
+
+You can find out what's available at a given site with the following commands:
+
+```bash
+$ occi --endpoint $FEDCLOUD_ENDPOINT  \
+$     --action list                   \
+$     --resource os_tpl               \
+$     --auth x509                     \
+$     --user-cred $FEDCLOUD_USER_CRED \
+$     --voms
+[List of images available]
+$ occi --endpoint $FEDCLOUD_ENDPOINT  \
+$     --action list                   \
+$     --resource os_resource          \
+$     --auth x509                     \
+$     --user-cred $FEDCLOUD_USER_CRED \
+$     --voms
+[List of resource templates available]
+```
+
+We will create a small SL6 image. Again, it is useful to set environment variables:
+
+```bash
+export MY_FEDCLOUD_OS=
 ```
 
 ##Useful links
