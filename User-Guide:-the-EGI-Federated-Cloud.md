@@ -124,8 +124,8 @@ And you're ready to **create your first VM on the EGI Federated Cloud**:
 
 ```bash
 $ occi --endpoint $FEDCLOUD_ENDPOINT --action create --resource compute --mixin $MY_FEDCLOUD_OSTPL --mixin $MY_FEDCLOUD_RESTPL --attribute occi.core.title="fed-cloud-vm001" --auth x509 --user-cred $FEDCLOUD_USER_CRED --voms
-[Your VM's ID]
-$ export MY_FIRST_VM="compute/[number from the end of the VM ID received after the previous command]"
+[Your newly created VM ID]
+$ export MY_FIRST_VM="/compute/[number from the end of the VM ID received after the previous command]"
 ```
 
 Congratulations! You've got your very own VM up and running on the EGI Federated Cloud. You can list all of the VMs you have running on a given site with the following command:
@@ -133,6 +133,10 @@ Congratulations! You've got your very own VM up and running on the EGI Federated
 ```bash
 $ occi --endpoint $FEDCLOUD_ENDPOINT --action list --resource compute --auth x509 --user-cred $FEDCLOUD_USER_CRED --voms
 [A list of IDs of the VMs running at the site specified by --endpoint]
+```
+
+```bash
+$ occi --endpoint $FEDCLOUD_ENDPOINT --action describe --resource $MY_FIRST_VM --auth x509 --user-cred $FEDCLOUD_USER_CRED --voms
 ```
 
 ##Useful links
