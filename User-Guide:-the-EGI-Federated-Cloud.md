@@ -27,6 +27,18 @@ For now, the FedCloud lets you manage Virtual Machines (VMs) via a command line 
 * Generate VOMS proxies;
 * Submit OCCI commands via the `occi` command line tool.
 
+Ironically, it's often easier to do this on a clean VM where you have root permissions and know exactly what's been installed previously. But however you do it, you'll need to install the following tools:
+
+####VOMS client tools
+First check if these have been installed already; if you can run `voms-proxy-info` from your command line, you're golden. If not, there is a detailed guide for installing the VOMS tools available on the [FedCloud wiki](https://wiki.egi.eu/wiki/Fedcloud-tf:CLI_Environment#Install_VO_client_tools). Basically, after installing the [EGI UMD repository](http://repository.egi.eu/category/umd_releases/distribution/umd-3/) you need to run:
+
+```bash
+$ yum install voms-clients # Red Hat Linux 6 / Scientific Linux 6
+```
+If the installation is successful, you should now be able run `voms-proxy-info` and `voms-proxy-init` from the command line.
+
+####Configuring the VOMS information for `fedcloud.egi.eu`
+
 ##Useful links
 
 * [The EGI Federated Cloud FAQ](https://wiki.egi.eu/wiki/Fedcloud-tf:Users:FAQ).
