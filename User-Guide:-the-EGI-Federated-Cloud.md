@@ -33,7 +33,7 @@ Ironically, it's often easier to do this on a clean VM where you have root permi
 First check if these have been installed already; if you can run `voms-proxy-info` from your command line, you're golden. If not, there is a detailed guide for installing the VOMS tools available on the [FedCloud wiki](https://wiki.egi.eu/wiki/Fedcloud-tf:CLI_Environment#Install_VO_client_tools). Basically, after installing the [EGI UMD repository](http://repository.egi.eu/category/umd_releases/distribution/umd-3/) you need to run:
 
 ```bash
-$ yum install voms-clients # Red Hat Linux 6 / Scientific Linux 6
+yum install voms-clients # Red Hat Linux 6 / Scientific Linux 6
 ```
 If the installation is successful, you should now be able run `voms-proxy-info` and `voms-proxy-init` from the command line.
 
@@ -46,15 +46,15 @@ To be able to generate proxies for the FedCloud VO, you'll need to configure:
 for your environment. Usually this is done by your system/cluster administrator (in `/etc/grid-security/vomsdir/[VO name]` and `/etc/vomses` respectively, but if you're flying solo you'll need to do this yourself. There are full instructions and configuration files on the [EGI Federated Cloud wiki](https://wiki.egi.eu/wiki/Fedcloud-tf:CLI_Environment#Configure_VO_membership_information). If you don't have access to `/etc/*` you can put the files/directories in a custom location and specify them when you submit your proxy initialisation.
 
 ```bash
-$ export MY_FEDCLOUD_VOMSDIR=[your fedcloud.egi.eu directory]
-$ export MY_FEDCLOUD_VOMSES=[the full path to your custom vomses file]
+export MY_FEDCLOUD_VOMSDIR=[your fedcloud.egi.eu directory]
+export MY_FEDCLOUD_VOMSES=[the full path to your custom vomses file]
 ```
 
 ####Generating a FedCloud VOMS proxy
 All being well, you should be able to generate a VOMS proxy that'll give you access to the EGI Federated Cloud:
 
 ```bash
-$ voms-proxy-init --vomsdir $MY_FEDCLOUD_VOMSDIR --vomses $MY_FEDCLOUD_VOMSES --voms fedcloud.egi.eu
+voms-proxy-init --vomsdir $MY_FEDCLOUD_VOMSDIR --vomses $MY_FEDCLOUD_VOMSES --voms fedcloud.egi.eu
 Enter GRID pass phrase for this identity:
 
 Created proxy in [proxy location].
@@ -65,7 +65,7 @@ Your proxy is valid until [date and time etc.]
 It's worth storing the proxy location in an environment variable for later use:
 
 ```bash
-$ export FEDCLOUD_USER_CRED=[proxy location]
+export FEDCLOUD_USER_CRED=[proxy location]
 ```
 
 You can check the information about your proxy at any time with the `voms-proxy-info` command:
@@ -107,19 +107,19 @@ To create a VM you will need to specify:
 You can find out what's available at a given site with the following commands:
 
 ```bash
-$ occi --endpoint $FEDCLOUD_ENDPOINT  \
-$     --action list                   \
-$     --resource os_tpl               \
-$     --auth x509                     \
-$     --user-cred $FEDCLOUD_USER_CRED \
-$     --voms
+occi --endpoint $FEDCLOUD_ENDPOINT   \
+     --action list                   \
+     --resource os_tpl               \
+     --auth x509                     \
+     --user-cred $FEDCLOUD_USER_CRED \ 
+     --voms
 [List of images available]
-$ occi --endpoint $FEDCLOUD_ENDPOINT  \
-$     --action list                   \
-$     --resource os_resource          \
-$     --auth x509                     \
-$     --user-cred $FEDCLOUD_USER_CRED \
-$     --voms
+occi --endpoint $FEDCLOUD_ENDPOINT   \
+     --action list                   \
+     --resource os_resource          \
+     --auth x509                     \
+     --user-cred $FEDCLOUD_USER_CRED \
+     --voms
 [List of resource templates available]
 ```
 
