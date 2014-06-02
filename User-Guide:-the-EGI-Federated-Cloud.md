@@ -123,7 +123,7 @@ $ export MY_FEDCLOUD_RESTPL="resource_tpl#small"
 And you're ready to **create your first VM on the EGI Federated Cloud**:
 
 ```bash
-$ occi --endpoint $FEDCLOUD_ENDPOINT --action create --resource compute --mixin $MY_FEDCLOUD_OSTPL --mixin $MY_FEDCLOUD_RESTPL --attribute occi.core.title="fed-cloud-vm001" --auth x509 --user-cred $FEDCLOUD_USER_CRED --voms
+$ occi --endpoint $FEDCLOUD_ENDPOINT --action create --resource compute --mixin $MY_FEDCLOUD_OSTPL --mixin $MY_FEDCLOUD_RESTPL --auth x509 --user-cred $FEDCLOUD_USER_CRED --voms --attribute occi.core.title="fed-cloud-vm001"
 [Your newly created VM ID]
 $ export MY_FIRST_VM="/compute/[number from the end of the VM ID received after the previous command]"
 ```
