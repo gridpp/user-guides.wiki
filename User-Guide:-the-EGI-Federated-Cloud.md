@@ -139,6 +139,11 @@ $ occi --endpoint $FEDCLOUD_ENDPOINT --action list --resource compute --auth x50
 $ occi --endpoint $FEDCLOUD_ENDPOINT --action describe --auth x509 --user-cred $FEDCLOUD_USER_CRED --voms --resource $MY_FIRST_VM
 ```
 
+Delete a VM
+```bash
+$ occi --endpoint $FEDCLOUD_ENDPOINT --action delete --auth x509 --user-cred $FEDCLOUD_USER_CRED --voms --resource /compute/VMID
+```
+
 ##Useful links
 
 * [The EGI Federated Cloud FAQ](https://wiki.egi.eu/wiki/Fedcloud-tf:Users:FAQ);
