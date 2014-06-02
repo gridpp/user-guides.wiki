@@ -136,7 +136,7 @@ $ occi --endpoint $FEDCLOUD_ENDPOINT --action list --resource compute --auth x50
 ```
 
 ```bash
-$ occi --endpoint $FEDCLOUD_ENDPOINT --action describe --resource $MY_FIRST_VM --auth x509 --user-cred $FEDCLOUD_USER_CRED --voms
+$ occi --endpoint $FEDCLOUD_ENDPOINT --action describe --auth x509 --user-cred $FEDCLOUD_USER_CRED --voms --resource $MY_FIRST_VM
 ```
 
 ##Useful links
