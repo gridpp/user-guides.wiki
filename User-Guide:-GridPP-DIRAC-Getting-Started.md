@@ -13,16 +13,17 @@ This guide presents a series of checklists to work through - with tests - to get
 * **Accessing the Imperial DIRAC server**: access https://dirac.gridpp.ac.uk with your browser. If your grid certificate has been successfully installed in your browser, your browser should ask you to identify yourself with the certificate in question. You will then see the Imperial DIRAC server homepage. Check the bottom right-hand corner - if you can only see _Visitor_ and **not** your username and DN, you are (or rather, your certificate is) not registered with the Imperial DIRAC server - please contact [mailto:lcg-site-admin@imperial.ac.uk Imperial Dirac Support]. Note that there is a couple of hours (< 24) delay after joining a VO, before the dirac server recognizes you.
 * **Joining the Imperial DIRAC mailing list**: once you have subscribed, you should be able to view the <a href="https://mailman.ic.ac.uk/mailman/roster/gridpp-dirac-users" target="_blank">subscribers list</a> from the <a href="https://mailman.ic.ac.uk/mailman/listinfo/gridpp-dirac-users" target="_blank">list homepage</a> and see that you're on it.
 
+
+##Your Virtual Organisation
+* I have <a href="https://www.gridpp.ac.uk/wiki/Grid_user_crash_course#Joining_a_VO" target="_blank">joined a supported Virtual Organisation</a> (VO);
+* I have checked that my VO is supported by the <a href="https://dirac.grid.hep.ph.ic.ac.uk:8443" target="_blank"> Imperial DIRAC server</a>;
+* I have accessed the <a href="https://dirac.grid.hep.ph.ic.ac.uk:8443" target="_blank">Imperial DIRAC server</a> as a member of my VO.
+
+##Your Virtual Organisation - testing
+* **Joining a VO**: You should receive a confirmation email with the subject _[VOMS Admin] Your vo membership request for VO [VO name] has been approved._ - where _[VO name]_ is the name of the VO - within 24 hours. You may be asked to confirm the request - **_make sure you don't accidentally cancel the request_**.
+* **Accessing the Imperial DIRAC server as a VO member**: access https://dirac.gridpp.ac.uk with your browser. Click on the drop-down menu displaying _Visitor_. You should be able to select your VO by clicking on the name. If not, contact <a href="mailto:lcg-site-admin@imperial.ac.uk">lcg-site-admin@imperial.ac.uk</a>.
+
 <!--
-==Your Virtual Organisation==
-* I have [[Grid_user_crash_course#Joining_a_VO|joined a supported Virtual Organisation]] (VO);
-* I have checked that my VO is supported by the [https://dirac.grid.hep.ph.ic.ac.uk:8443 Imperial DIRAC server];
-* I have accessed the [https://dirac.grid.hep.ph.ic.ac.uk:8443 Imperial DIRAC server] as a member of my VO.
-
-==Your Virtual Organisation - testing==
-* '''Joining a VO''': You should receive a confirmation email with the subject ''[VOMS Admin] Your vo membership request for VO [VO name] has been approved.'' - where ''[VO name]'' is the name of the VO - within 24 hours. You may be asked to confirm the request - '''''make sure you don't accidentally cancel the request'''''.
-* '''Accessing the Imperial DIRAC server as a VO member''': access https://dirac.gridpp.ac.uk with your browser. Click on the drop-down menu displaying ''Visitor''. You should be able to select your VO by clicking on the name. If not, contact [mailto:lcg-site-admin@imperial.ac.uk lcg-site-admin@imperial.ac.uk].
-
 ==DIRAC client installation==
 * I have [[Grid user crash course#Converting_your_grid_certificate|converted my grid certificate]] into a '''certificate file''' and '''key file''' and put these in my <code>~/.globus</code> directory;
 * I can communicate with the DIRAC configuration server from my local system;
