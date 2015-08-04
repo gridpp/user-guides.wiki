@@ -1,4 +1,4 @@
-This guide presents a 
+This guide presents a series of checklists to work through - with tests - to get you started with the Imperial DIRAC instance. If you have any problems, or the steps aren't clear, please raise <a href="https://github.com/gridpp/user-guides/issues" target="_blank">an issue</a>.
 
 ##First steps
 * I have a <a href="https://www.gridpp.ac.uk/wiki/Grid_user_crash_course#Getting_a_grid_certificate" target="_blank">grid certificate</a>;
